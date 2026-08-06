@@ -1,15 +1,13 @@
 package com.ers.service;
 
-import com.ers.dao.UserDAOImpl;
+import com.ers.dao.UserDAOImp;
 import com.ers.model.User;
-import com.ers.utils.postgresConn;
 
-import java.sql.Connection;
 import java.sql.SQLException;
 
 public class UserServiceImp implements UserService{
 
-    public static UserDAOImpl userDAO = new UserDAOImpl();
+    public static UserDAOImp userDAO = new UserDAOImp();
 
     //Checks for valid data entry. Throws custom exception on invalid data according to constraints
     @Override
@@ -28,9 +26,9 @@ public class UserServiceImp implements UserService{
         }else if(user.getPassword().trim().isBlank())
         {
             throw new IllegalArgumentException("Password is empty");
-        }else if (user.getDepartment() <= 0)
+        }else if (user.getDepartment().trim().isEmpty())
         {
-            throw new IllegalArgumentException("Department id is invalid");
+            throw new IllegalArgumentException("Department is invalid");
         }else {
             userDAO.createUser(user);
         }

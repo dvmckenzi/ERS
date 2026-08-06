@@ -7,12 +7,12 @@ public class User {
     private String firstName;
     private String lastName;
     String role;
-    int department;
+    String department;
 
     public User(){};
 
     public User( String username, String password,
-                String firstName, String lastName, String role, int department) {
+                String firstName, String lastName, String role, String department) {
         this.username = username;
         this.password = password;
         this.firstName = firstName;
@@ -61,11 +61,11 @@ public class User {
         this.role = role;
     }
 
-    public int getDepartment() {
+    public String getDepartment() {
         return department;
     }
 
-    public void setDepartment(int department) {
+    public void setDepartment(String department) {
         this.department = department;
     }
 }
