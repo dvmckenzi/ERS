@@ -13,7 +13,10 @@ public class ErsApp {
             config.staticFiles.add("/", Location.CLASSPATH);
         });
         app.post("/ers/login", UserController::login);
+        app.post("/ers/users", UserController::createUser);
         app.start(8080);
+
+
 
 
 

@@ -2,15 +2,17 @@ package com.ers.model;
 
 public class User {
     private int id;
-    private final String username;
+    private String username;
     private String password;
     private String firstName;
     private String lastName;
     String role;
-    String department;
+    int department;
+
+    public User(){};
 
     public User( String username, String password,
-                String firstName, String lastName, String role, String department) {
+                String firstName, String lastName, String role, int department) {
         this.username = username;
         this.password = password;
         this.firstName = firstName;
@@ -29,8 +31,8 @@ public class User {
         return username;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public String getPassword() {
+        return this.password;
     }
 
     public String getFirstName() {
@@ -57,11 +59,11 @@ public class User {
         this.role = role;
     }
 
-    public String getDepartment() {
+    public int getDepartment() {
         return department;
     }
 
-    public void setDepartment(String department) {
+    public void setDepartment(int department) {
         this.department = department;
     }
 }
