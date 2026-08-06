@@ -11,6 +11,8 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public void createUser(User user) {
+
+        //Attempt connection to database and execute query to insert New User into database.(post constraint checks)
        try( Connection con = postgresConn.getInstance().getConnection())
         {
             String sql = "INSERT INTO users (username, pwd,first_name, last_name, department_id,userrole) VALUES (?, ?, ?, ?, ?,?)";

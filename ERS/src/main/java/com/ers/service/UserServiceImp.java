@@ -10,8 +10,12 @@ import java.sql.SQLException;
 public class UserServiceImp implements UserService{
 
     public static UserDAOImpl userDAO = new UserDAOImpl();
+
+    //Checks for valid data entry. Throws custom exception on invalid data according to constraints
     @Override
     public void createUser(User user) throws SQLException {
+
+        //Error constraint checks
         if(user==null) {
             throw new IllegalArgumentException("User is empty");
         }
@@ -24,7 +28,7 @@ public class UserServiceImp implements UserService{
         }else if(user.getPassword().trim().isBlank())
         {
             throw new IllegalArgumentException("Password is empty");
-        }else if (user.getDepartment() < 0)
+        }else if (user.getDepartment() <= 0)
         {
             throw new IllegalArgumentException("Department id is invalid");
         }else {

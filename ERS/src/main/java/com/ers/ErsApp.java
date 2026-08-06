@@ -8,12 +8,19 @@ import io.javalin.http.staticfiles.Location;
 
 public class ErsApp {
     public static void main(String[] args) throws SQLException {
-
+        //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/", Location.CLASSPATH);
         });
+
+        //On post request to endpoint /ers/login Call login method from Usercontroller
         app.post("/ers/login", UserController::login);
+        //On post request to endpoint /ers/users Call createUser method from Usercontroller
         app.post("/ers/users", UserController::createUser);
+        //On thrown exception, return the exception message as html
+        app.exception(Exception.class, (e, ctx) -> {ctx.html(e.getMessage());});
+
+        //Start javalin server on port 8080
         app.start(8080);
 
 
