@@ -5,12 +5,12 @@ import com.ers.model.User;
 
 import java.sql.SQLException;
 
-public class UserServiceImp implements UserService{
+public class UserServiceImp{
 
     public static UserDAOImp userDAO = new UserDAOImp();
 
     //Checks for valid data entry. Throws custom exception on invalid data according to constraints
-    @Override
+
     public void createUser(User user) throws SQLException {
 
         //Error constraint checks
@@ -28,19 +28,18 @@ public class UserServiceImp implements UserService{
             throw new IllegalArgumentException("Password is empty");
         }else if (user.getDepartment().trim().isEmpty())
         {
-            throw new IllegalArgumentException("Department is invalid");
+            throw new IllegalArgumentException("Department is empty");
         }else {
             userDAO.createUser(user);
         }
 
     }
 
-    @Override
     public void login(String username, String password) {
 
     }
 
-    @Override
+
     public void logout() {
 
     }

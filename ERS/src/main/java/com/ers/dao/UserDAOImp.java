@@ -8,7 +8,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class UserDAOImp implements UserDAO {
+public class UserDAOImp {
 
     @Override
     public void createUser(User user) {

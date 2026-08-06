@@ -1,15 +1,9 @@
 package com.ers.controllers;
 
 import com.ers.model.User;
-import com.ers.service.UserService;
 import com.ers.service.UserServiceImp;
-import com.ers.utils.postgresConn;
 import io.javalin.http.Context;
 
-import java.lang.reflect.Type;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class UserController {
