@@ -10,13 +10,14 @@ import io.javalin.http.staticfiles.Location;
 public class ErsApp {
     public static void main(String[] args) throws SQLException {
         ReimbursementController reimbursementC = new ReimbursementController();
+        UserController uc = new UserController();
         //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/public", Location.CLASSPATH);
             //On post request to endpoint /ers/login Call login method from Usercontroller
-            config.routes.post("/ers/login", UserController::login);
+            config.routes.post("/ers/login", uc::login);
             //On post request to endpoint /ers/users Call createUser method from Usercontroller
-            config.routes.post("/ers/users", UserController::createUser);
+            config.routes.post("/ers/users", uc::createUser);
             //On post request to endpoint /ers/reimbursements Call createReimbursement method from ReimbursementController
             config.routes.post("/ers/reimbursements", reimbursementC::createReimbursement);
             //On thrown exception, return the exception message as html
