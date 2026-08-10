@@ -3,23 +3,33 @@
     <head>
         <meta charset="UTF-8">
         <title>Reimbursement</title>
+        <link rel="stylesheet" href="CSS/style.css">
     </head>
     <body>
-        <form method="post" action="/ers/users/">
-            <h1>Reimbursement Request</h1>
+        <div class="reimbursement-container">
+            <form id="reimbursement-form" method="post" action="/ers/users/">
+                <h1>Reimbursement Request</h1>
 
-            <label>
-                Amount:
-                <input type="number" name="amount" step="0.01" required>
-            </label>
-            <label>
-                Description:
-                <textarea name="description" rows="4" cols="50" required></textarea>
-            </label>
+                <label>
+                    Amount:
+                    <input type="number" name="amount" step="0.01" required>
+                </label>
+                <label>
+                    Description:
+                    <textarea name="description" rows="4" cols="50" required></textarea>
+                </label>
+                <label>
+                    Type:
+                    <select name="type" required>
+                        <option value="TRAVEL">Travel</option>
+                        <option value="FOOD">Food</option>
+                        <option value="LODGING">Lodging</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </label>
 
-            <button type="submit">Submit Request</button>
-
-
-        </form>
+                <button type="submit">Submit Request</button>
+            </form>
+        </div>
     </body>
 </html>

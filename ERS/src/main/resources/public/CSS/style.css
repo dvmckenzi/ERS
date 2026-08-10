@@ -15,8 +15,9 @@ body{
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    font-family: Arial, sans-serif;
 }
-#login-container, #register-container {
+#login-container, #register-container, .dashboard-container, #reimbursement-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -31,9 +32,13 @@ body{
     height: fit-content;
     border: 3px solid;
 }
-#register-form, #login-form{
+#register-form, #login-form, #reimbursement-form{
     align-items: center;
     width:85%;
+}
+#submit-reimbursement{
+    align-items: center;
+    width:90%;
 }
 #form-font{
     text-align: center;
@@ -73,37 +78,13 @@ input[type=password], select {
     border-radius: 4px;
     box-sizing: border-box;
 }
-input[type=submit] {
-    width: 100%;
-    background-color: #4CAF50;
-    color: white;
-    padding: 14px;
-    margin: 8px 0;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-input[type=submit]:hover {
-    background-color: #66d56b;
-}
-#signIn-button{
+button{
     width: 100%;
     border: 1px solid;
     padding:2%;
     margin-top: 2%;
     background-color: #55cc55;
 }
-#signIn-button:hover{
-    background-color: #229a22;
-}
-#register-button{
-    width: 100%;
-    border: 1px solid;
-    padding:2%;
-    margin-top: 2%;
-    background-color: #55cc55;
-}
-#register-button:hover{
+button:hover{
     background-color: #229a22;
 }
