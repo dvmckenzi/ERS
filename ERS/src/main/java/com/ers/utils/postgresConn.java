@@ -13,13 +13,13 @@ public class postgresConn {
 
     // Private constructor prevents instantiation from outside
     private postgresConn() {
-        this.url = System.getenv("DB_URL");
-        this.username = System.getenv("DB_USER");
-        this.password = System.getenv("DB_PASS");
+        this.url = System.getenv("ERD_DB_URL");
+        this.username = System.getenv("ERD_DB_USER");
+        this.password = System.getenv("ERD_DB_PASS");
         // Fail-fast validation: Verify environment setup
         if (this.url == null || this.username == null || this.password == null) {
             throw new IllegalStateException(
-                    "Critical Error: Database environment variables (DB_URL, DB_USER, DB_PASS) are not configured."
+                    "Critical Error: Database environment variables (ERD_DB_URL, ERD_DB_USER, ERD_DB_PASS) are not configured."
             );
         }
     }

@@ -1,0 +1,60 @@
+package com.ers.controllers;
+
+import com.ers.model.User;
+import io.javalin.http.Context;
+import com.ers.model.Reimbursement;
+import com.ers.service.ReimbursementServiceImp;
+
+
+import java.util.List;
+
+public class ReimbursementController {
+    private final ReimbursementServiceImp service;
+
+    public ReimbursementController(){
+        service = new ReimbursementServiceImp();
+    }
+
+    public void createReimbursement(Context ctx) {
+        Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+        service.create(reimbursement);
+        ctx.status(201);
+    }
+    public void editReimbursement(Context ctx) {
+        Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+        service.edit(reimbursement);
+        ctx.status(200);
+    }
+    public void approveReimbursement(Context ctx) {
+        Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+        //test manager
+        User user = new User();
+        user.setRole("MANAGER");
+        user.setID(1);
+
+        service.approve(reimbursement,user);
+        ctx.status(200);
+    }
+    public void denyReimbursement(Context ctx) {
+        Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+        //test manager
+        User user = new User();
+        user.setRole("MANAGER");
+        user.setID(1);
+        service.deny(reimbursement,user);
+        ctx.status(200);
+    }
+    public void viewMyReimbursements(Context ctx) {
+        //need to be changed to get the logged-in user id
+        User author = new User();
+        author.setID(1);
+        List<Reimbursement> reimbursements =service.view(author.getID());
+        ctx.json(reimbursements);
+        ctx.status(200);
+    }
+    public void viewAllReimbursements(Context ctx) {
+        List<Reimbursement> reimbursements = service.viewAll();
+        ctx.json(reimbursements);
+        ctx.status(200);
+    }
+}

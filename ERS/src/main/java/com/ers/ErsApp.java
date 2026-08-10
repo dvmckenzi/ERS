@@ -2,12 +2,14 @@ package com.ers;
 
 import java.sql.SQLException;
 
+import com.ers.controllers.ReimbursementController;
 import com.ers.controllers.UserController;
 import io.javalin.Javalin;
 import io.javalin.http.staticfiles.Location;
 
 public class ErsApp {
     public static void main(String[] args) throws SQLException {
+        ReimbursementController reimbursementC = new ReimbursementController();
         //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/public", Location.CLASSPATH);
@@ -15,16 +17,14 @@ public class ErsApp {
             config.routes.post("/ers/login", UserController::login);
             //On post request to endpoint /ers/users Call createUser method from Usercontroller
             config.routes.post("/ers/users", UserController::createUser);
+            //On post request to endpoint /ers/reimbursements Call createReimbursement method from ReimbursementController
+            config.routes.post("/ers/reimbursements", reimbursementC::createReimbursement);
             //On thrown exception, return the exception message as html
             config.routes.exception(Exception.class, (e, ctx) -> {ctx.html(e.getMessage());});
         });
 
         //Start javalin server on port 8080
         app.start(8080);
-
-
-
-
 
     }
 }

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Reimbursement</title>
+    </head>
+    <body>
+        <form method="post" action="/ers/users/">
+            <h1>Reimbursement Request</h1>
+
+            <label>
+                Amount:
+                <input type="number" name="amount" step="0.01" required>
+            </label>
+            <label>
+                Description:
+                <textarea name="description" rows="4" cols="50" required></textarea>
+            </label>
+
+            <button type="submit">Submit Request</button>
+
+
+        </form>
+    </body>
+</html>
