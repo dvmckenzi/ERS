@@ -78,6 +78,7 @@ if(registerForm) {
 async function register(data,form) {
     await fetch("http://localhost:8080/ers/users", {
         method: "POST",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json" // Tell server we're sending JSON
         },
@@ -87,8 +88,7 @@ async function register(data,form) {
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
             }else {
-                alert("Registration successful! You can now log in.");
-                return response.json(); // Parse JSON response
+                return response.text(); // Parse JSON response
             }
         })
         .then(data => {
@@ -114,6 +114,7 @@ async function register(data,form) {
 async function login(data,form) {
     await fetch("http://localhost:8080/ers/login", {
         method: "POST",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json" // Tell server we're sending JSON
         },
@@ -124,8 +125,7 @@ async function login(data,form) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
             }
             else {
-                alert("Login successful!");
-                return response.json();
+                return response.text();
 
             }// Parse JSON response
         })

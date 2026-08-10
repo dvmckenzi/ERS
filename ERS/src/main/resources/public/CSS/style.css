@@ -3,18 +3,37 @@
     margin:0;
     padding:0;
 }
-#login-container{
-
+html{
+    height: 100vh;
+}
+body{
+    height: 100%;
+    width: 100%;
+    background-image: url("/images/Windows_XP.jpg");
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+#login-container, #register-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    justify-self: center;
+    justify-items: center;
     border-radius: 5px;
     background-color: lightgray;
     opacity: 0.9;
     padding: 25px;
-    width: 30%;
-    justify-content: center;
-    margin-left: 35%;
-    margin-right: 25%;
-    margin-top:10%;
+    width: 50%;
+    height: fit-content;
     border: 3px solid;
+}
+#register-form, #login-form{
+    align-items: center;
+    width:85%;
 }
 #form-font{
     text-align: center;
@@ -27,32 +46,12 @@
 #register a{
     color: black;
 }
-#register-container{
-    border-radius: 5px;
-    background-color: lightgray;
-    opacity: 0.9;
-    padding: 25px;
-    width: 30%;
-    height:90%;
-    z-index: 1;
-    top: 0;
-    justify-content: center;
-    margin-left: 35%;
-    margin-right: 25%;
-    margin-top:10%;
-    border: 3px solid;
-}
 #submit-link{
     text-align: center;
     margin-top: 20px;
 }
 #submit a{
     color: black;
-}
-#form1{
-
-    justify-content: center;
-    width:100%;
 }
 input[type=text], select {
     width: 100%;
@@ -87,10 +86,6 @@ input[type=submit] {
 
 input[type=submit]:hover {
     background-color: #66d56b;
-}
-body{
-    background-image: url("/images/Windows_XP.jpg");
-
 }
 #signIn-button{
     width: 100%;
