@@ -10,7 +10,7 @@ public class ErsApp {
     public static void main(String[] args) throws SQLException {
         //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
-            config.staticFiles.add("/public/index.html", Location.CLASSPATH);
+            config.staticFiles.add("/public", Location.CLASSPATH);
             //On post request to endpoint /ers/login Call login method from Usercontroller
             config.routes.post("/ers/login", UserController::login);
             //On post request to endpoint /ers/users Call createUser method from Usercontroller

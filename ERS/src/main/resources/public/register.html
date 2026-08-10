@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="CSS/style.css">
+
+        <title>ERS App</title>
+    </head>
+    <body>
+    <div id="register-container">
+        <h2 id="form-font">Register</h2>
+        <form id="register-form" method="post" action="/ers/users">
+
+            <label for="username">User name:</label><br>
+            <input required type="text" id="username" name="username"><br>
+
+            <label for="firstname">First name:</label><br>
+            <input required type="text" id="firstname" name="firstname"><br>
+
+            <label for="lastname">Last name:</label><br>
+            <input required type="text" id="lastname" name="lastname"><br><br>
+
+            <label for="department">Select Department:</label><br>
+            <select id="department" name="department" required>
+                <option value="">--Select Department--</option>
+                <option value="HR">HR</option>
+                <option value="IT">IT</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Accounting">Accounting</option>
+                <option value="Operations">Operations</option>
+            </select><br><br>
+
+            <label for="role">Select Role:</label><br>
+            <select id="role" name="role" required>
+                <option value="">--Select Role--</option>
+                <option value="Employee">Employee</option>
+                <option value="Manager">Manager</option>
+            </select><br><br>
+
+            <label for="pwd">Password:</label><br>
+            <input required type="password" id="pwd" name="pwd"><br>
+            <label for="pwd-confirm">Confirm Password:</label><br>
+            <input required type="password" id="pwd-confirm" name="pwd-confirm"><br>
+
+            <button type="submit" id="register-button">Register</button>
+
+            <div id ="submit-link"><a href="index.html">Click here to sign in</a></div>
+
+
+        </form>
+    </div>
+    <script src="Javascript/app.js"></script>
+    </body>
+</html>

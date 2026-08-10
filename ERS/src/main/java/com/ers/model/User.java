@@ -64,6 +64,7 @@ public class User {
     public String getDepartment() {
         return department;
     }
+    public void setPassword(String password) {this.password = password;}
 
     public void setDepartment(String department) {
         this.department = department;

@@ -1,46 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="CSS/style.css">
+
     <title>ERS App</title>
+
 </head>
 <body>
-<h1>Index Page</h1>
-<form method="post" action="/ers/users">
+<div id="login-container">
+    <h2 id="form-font">Have an account?</h2>
+    <form id="login-form" method="post" action="/ers/login">
 
-    <label for="username">User name:</label><br>
-    <input type="text" id="username" name="username"><br>
+        <label for="username">User name:</label><br>
+        <input required type="text" id="username" name="username"><br>
 
-    <label for="pwd1">Password:</label><br>
-    <input type="password" id="pwd1" name="pwd1"><br>
-
-    <!--<label for="pwd2">Last name:</label><br>
-    <input type="password" id="pwd2" name="pwd2"><br>-->
-
-    <label for="firstname">First name:</label><br>
-    <input type="text" id="firstname" name="firstname"><br>
-
-    <label for="lastname">Last name:</label><br>
-    <input type="text" id="lastname" name="lastname"><br>
-
-    Select Department
-    <select name="department">
-        <option value="1">HR</option>
-        <option value="2">IT</option>
-        <option value="3">Marketing</option>
-        <option value="4">Sales</option>
-        <option value="5">Accounting</option>
-        <option value="6">Operations</option>
-    </select><br><br>
-
-    Select Role
-    <br><select name="role">
-        <option>Employee</option>
-        <option>Manager</option>
-    </select><br><br>
-
-    <button>Sign Up</button>
-
-</form>
+        <label for="pwd1">Password:</label><br>
+        <input required type="password" id="pwd1" name="pwd1"><br><br>
+        <div id ="btn">
+            <button type="submit" id="signIn-button">Sign In</button>
+        </div>
+        <div id ="register-link"><a href="register.html">Don't have an account? Register here.</a></div>
+    </form>
+    <script src="Javascript/app.js"></script>
+</div>
 </body>
-
 </html>
