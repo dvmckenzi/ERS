@@ -86,8 +86,10 @@ async function register(data,form) {
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
+            }else {
+                alert("Registration successful! You can now log in.");
+                return response.json(); // Parse JSON response
             }
-            return response.json(); // Parse JSON response
         })
         .then(data => {
             console.log("Server response:", data);
@@ -97,9 +99,11 @@ async function register(data,form) {
         });
 
     // Optionally, reset the form
+    if(event)
+    {
+        event.target.submit();
+    }
     form.reset();
-    alert("Registration successful! You can now log in.");
-    event.target.submit();
 }
 
 /**
@@ -119,7 +123,11 @@ async function login(data,form) {
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
             }
-            return response.json(); // Parse JSON response
+            else {
+                alert("Login successful!");
+                return response.json();
+
+            }// Parse JSON response
         })
         .then(data => {
             console.log("Server response:", data);

@@ -1,6 +1,7 @@
 package com.ers.controllers;
 
 import com.ers.model.User;
+import com.ers.model.UserRole;
 import io.javalin.http.Context;
 import com.ers.model.Reimbursement;
 import com.ers.service.ReimbursementServiceImp;
@@ -29,7 +30,7 @@ public class ReimbursementController {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
         //test manager
         User user = new User();
-        user.setRole("MANAGER");
+        user.setRole(UserRole.MANAGER);
         user.setID(1);
 
         service.approve(reimbursement,user);
@@ -39,7 +40,7 @@ public class ReimbursementController {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
         //test manager
         User user = new User();
-        user.setRole("MANAGER");
+        user.setRole(UserRole.MANAGER);
         user.setID(1);
         service.deny(reimbursement,user);
         ctx.status(200);

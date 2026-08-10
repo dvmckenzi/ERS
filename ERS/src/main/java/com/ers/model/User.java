@@ -6,13 +6,13 @@ public class User {
     private String password;
     private String firstName;
     private String lastName;
-    String role;
+    private UserRole role;
     String department;
 
     public User(){};
 
     public User( String username, String password,
-                String firstName, String lastName, String role, String department) {
+                String firstName, String lastName, UserRole role, String department) {
         this.username = username;
         this.password = password;
         this.firstName = firstName;
@@ -53,11 +53,11 @@ public class User {
         this.lastName = lastName;
     }
 
-    public String getRole() {
+    public UserRole getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(UserRole role) {
         this.role = role;
     }
 

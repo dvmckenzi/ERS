@@ -36,7 +36,7 @@ public class UserDAOImp {
             ps.setString(3, user.getFirstName());
             ps.setString(4, user.getLastName());
             ps.setInt(5, deptID);
-            ps.setString(6, user.getRole());
+            ps.setString(6, user.getRole().name());
             ps.executeUpdate();
 
 
