@@ -2,20 +2,37 @@ package com.ers;
 
 import java.sql.SQLException;
 
+
 import com.ers.controllers.ReimbursementController;
 import com.ers.controllers.UserController;
 import io.javalin.Javalin;
+import io.javalin.http.UnauthorizedResponse;
 import io.javalin.http.staticfiles.Location;
 
-public class ErsApp {
+
+public class ErsApp { ;
     public static void main(String[] args) throws SQLException {
+
+       
         ReimbursementController reimbursementC = new ReimbursementController();
         UserController uc = new UserController();
         //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
+//            config.routes.before(ctx -> {
+//                if(ctx.path().startsWith("/ers/*")) {
+//                    return;
+//                }
+//                if (ctx.sessionAttribute("currentUser") == null)
+//                {
+//                    throw new UnauthorizedResponse("Missing Credentials");
+//                    //ctx.sessionAttribute("loginRedirect", ctx.path());
+//                    //ctx.redirect("/index.html");
+//                }
+//
+//            });
             config.staticFiles.add("/public", Location.CLASSPATH);
             //On post request to endpoint /ers/login Call login method from Usercontroller
-            config.routes.post("/ers/login", uc::login);
+            config.routes.post("/login", uc::login);
             //On post request to endpoint /ers/users Call createUser method from Usercontroller
             config.routes.post("/ers/users", uc::createUser);
             //On post request to endpoint /ers/reimbursements Call createReimbursement method from ReimbursementController

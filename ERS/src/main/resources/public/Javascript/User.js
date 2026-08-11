@@ -18,8 +18,8 @@ if(loginForm) {
         event.preventDefault();
 
         // Get form data safely
-        const nameValue = document.getElementById('username').value;
-        const passwordValue = document.getElementById('pwd1').value;
+        let nameValue = document.getElementById('username').value;
+        let passwordValue = document.getElementById('pwd1').value;
 
         // Create javascript object
         let data = {
@@ -40,13 +40,13 @@ if(registerForm) {
         event.preventDefault();
 
         // Get form data safely
-        const nameValue = document.getElementById('username').value;
-        const firstNameValue = document.getElementById('firstname').value;
-        const lastNameValue = document.getElementById('lastname').value;
-        const departmentValue = document.getElementById('department').value;
-        const roleValue = document.getElementById('role').value;
-        const passwordValue = document.getElementById('pwd').value;
-        const passwordConfirmValue = document.getElementById('pwd-confirm').value;
+        let nameValue = document.getElementById('username').value;
+        let firstNameValue = document.getElementById('firstname').value;
+        let lastNameValue = document.getElementById('lastname').value;
+        let departmentValue = document.getElementById('department').value;
+        let roleValue = document.getElementById('role').value;
+        let passwordValue = document.getElementById('pwd').value;
+        let passwordConfirmValue = document.getElementById('pwd-confirm').value;
 
 
         // Create javascript object
@@ -61,7 +61,7 @@ if(registerForm) {
         if (passwordValue !== passwordConfirmValue) {
             alert("Passwords do not match!");
         } else {
-            const test = JSON.stringify(data, null, 1);
+            let test = JSON.stringify(data, null, 1);
             register(data, registerForm);
         }
 
@@ -112,7 +112,7 @@ async function register(data,form) {
  *
  */
 async function login(data,form) {
-    await fetch("http://localhost:8080/ers/login", {
+    await fetch("http://localhost:8080/login", {
         method: "POST",
         credentials: "include",
         headers: {
@@ -121,12 +121,17 @@ async function login(data,form) {
         body: JSON.stringify(data) // Convert JS object to JSON string
     })
         .then(response => {
+
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
             }
-            else {
-                return response.text();
+            else if(response.ok){
+                window.location.href = "reimbursement.html";
 
+            }
+            else
+            {
+                alert("Username or Password Incorrect");
             }// Parse JSON response
         })
         .then(data => {

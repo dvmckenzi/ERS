@@ -15,10 +15,10 @@ public class UserController {
 
         User user = ctx.bodyAsClass(User.class);
         if (usrservice.login(user.getUsername(), user.getPassword())) {
-            ctx.json("{\"message\":\"user logged in successfully\"}");
+            ctx.sessionAttribute("currentUser", user.getUsername());
             ctx.status(200);
         } else {
-            ctx.json("{\"message\":\"Invalid username or password\"}").status(401);
+            ctx.status(401);
         }
     }
     //Receives context object from javalin and builds a User object from body of context object.

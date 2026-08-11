@@ -7,29 +7,26 @@
     </head>
     <body>
         <div class="reimbursement-container">
-            <form id="reimbursement-form" method="post" action="/ers/users/">
+            <form id="reimbursement-form" method="post" action="/ers/reimbursements">
                 <h1>Reimbursement Request</h1>
 
-                <label>
-                    Amount:
-                    <input type="number" name="amount" step="0.01" required>
-                </label>
-                <label>
-                    Description:
-                    <textarea name="description" rows="4" cols="50" required></textarea>
-                </label>
-                <label>
-                    Type:
-                    <select name="type" required>
+                <label for="amount">Amount:</label><br>
+                    <input type="number" id ="amount" name="amount" step="0.01" required>
+                <label for="description">Description:</label><br>
+                    <textarea id="description" name="description" rows="4" cols="50" required></textarea>
+
+                <label for="type">Type:</label>
+                    <select id ="type" name="type" required>
                         <option value="TRAVEL">Travel</option>
                         <option value="FOOD">Food</option>
                         <option value="LODGING">Lodging</option>
                         <option value="OTHER">Other</option>
                     </select>
-                </label>
+
 
                 <button type="submit">Submit Request</button>
             </form>
         </div>
+        <script src="Javascript/reimbursement_submit.js"></script>
     </body>
 </html>

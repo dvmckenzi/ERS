@@ -5,25 +5,39 @@ import com.ers.model.ReimbursementStatus;
 import com.ers.model.ReimbursementType;
 import com.ers.utils.postgresConn;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ReimbursementDAOImp {
     public void create(Reimbursement reimbursement) {
-        String sql =
-                "INSERT INTO reimbursement (description, amount, type, author) VALUES (?, ?, ?, ?)";
 
-        try (Connection con = postgresConn.getInstance().getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);) {
+        try (Connection con = postgresConn.getInstance().getConnection())
+        {
 
+            int userID =0;
+            String role="";
+
+            String sql = "SELECT id,userrole FROM users where username = ?";
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, reimbursement.getAuthor());
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next()){
+                userID = rs.getInt("id");
+                role = rs.getString("userrole");
+            }else {
+                throw new SQLException("Department" + reimbursement.getAuthor()+" not found");
+            }
+
+            sql = "INSERT INTO reimbursement (rmb_description, amount, rmb_type, rmb_status,author_id,resolver_id) VALUES (?, ?, ?, ?,?,?)";
+            ps = con.prepareStatement(sql);
             ps.setString(1, reimbursement.getDescription());
             ps.setDouble(2, reimbursement.getAmount());
             ps.setString(3, reimbursement.getType().name());
-            ps.setInt(4, reimbursement.getAuthor().getID());
+            ps.setString(4, "PENDING");
+            ps.setInt(5, userID);
+            ps.setNull(6, Types.INTEGER);
             ps.executeUpdate();
 
         } catch (SQLException e) {
@@ -31,6 +45,7 @@ public class ReimbursementDAOImp {
         }
     }
     public void edit(Reimbursement reimbursement) {
+
         String sql = "UPDATE reimbursement SET description = ?, amount = ?, type = ? WHERE id = ?";
         try (Connection con = postgresConn.getInstance().getConnection();
              PreparedStatement ps = con.prepareStatement(sql);) {
@@ -38,7 +53,7 @@ public class ReimbursementDAOImp {
             ps.setString(1, reimbursement.getDescription());
             ps.setDouble(2, reimbursement.getAmount());
             ps.setString(3, reimbursement.getType().name());
-            ps.setInt(4, reimbursement.getID());
+            ps.setString(4, reimbursement.getAuthor());
             ps.executeUpdate();
 
         } catch (SQLException e) {
@@ -51,7 +66,7 @@ public class ReimbursementDAOImp {
              PreparedStatement ps = con.prepareStatement(sql);) {
 
             ps.setString(1, reimbursement.getStatus().name());
-            ps.setInt(2, reimbursement.getResolver().getID());
+            ps.setString(2, reimbursement.getResolver());
             ps.setInt(3, reimbursement.getID());
             ps.executeUpdate();
 
@@ -65,7 +80,7 @@ public class ReimbursementDAOImp {
              PreparedStatement ps = con.prepareStatement(sql);) {
 
             ps.setString(1, reimbursement.getStatus().name());
-            ps.setInt(2, reimbursement.getResolver().getID());
+            ps.setString(2, reimbursement.getResolver());
             ps.setInt(3, reimbursement.getID());
             ps.executeUpdate();
 

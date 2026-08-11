@@ -18,11 +18,15 @@ public class ReimbursementController {
 
     public void createReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+        String user = ctx.sessionAttribute("currentUser");
+        reimbursement.setAuthor(user);
         service.create(reimbursement);
         ctx.status(201);
     }
     public void editReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+        String user = ctx.sessionAttribute("currentUser");
+        reimbursement.setAuthor(user);
         service.edit(reimbursement);
         ctx.status(200);
     }
@@ -46,6 +50,7 @@ public class ReimbursementController {
         ctx.status(200);
     }
     public void viewMyReimbursements(Context ctx) {
+        String user = ctx.sessionAttribute("currentUser");
         //need to be changed to get the logged-in user id
         User author = new User();
         author.setID(1);

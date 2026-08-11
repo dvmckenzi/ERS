@@ -6,13 +6,15 @@ public class Reimbursement {
     private double amount;
     private ReimbursementStatus status;
     private ReimbursementType type;
-    private User author;
-    private User resolver;
+    private String author;
+    private String resolver;
+    //private User author; Changed to relieve dependency
+    //private User resolver; Changed to relieve dependency
 
 
     public Reimbursement(){}
 
-    public Reimbursement(int id, String description, double amount, ReimbursementStatus status, ReimbursementType type, User author, User resolver) {
+    public Reimbursement(int id, String description, double amount, ReimbursementStatus status, ReimbursementType type, String author, String resolver) {
         this.id = id;
         this.description = description;
         this.amount = amount;
@@ -42,33 +44,33 @@ public class Reimbursement {
     }
 
     public ReimbursementStatus getStatus(){
-        return status;
+        return this.status;
     }
     public void setStatus(ReimbursementStatus status){
         this.status = status;
     }
 
     public ReimbursementType getType() {
-        return type;
+        return this.type;
     }
 
     public void setType(ReimbursementType type) {
         this.type = type;
     }
 
-    public User getAuthor() {
-        return author;
+    public String getAuthor() {
+        return this.author;
     }
 
-    public void setAuthor(User author) {
+    public void setAuthor(String author) {
         this.author = author;
     }
 
-    public User getResolver() {
-        return resolver;
+    public String getResolver() {
+        return this.resolver;
     }
 
-    public void setResolver(User resolver) {
+    public void setResolver(String resolver) {
         this.resolver = resolver;
     }
 }
