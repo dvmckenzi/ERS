@@ -25,7 +25,6 @@ public class ReimbursementDAOImp {
 
             if(rs.next()){
                 userID = rs.getInt("id");
-                role = rs.getString("userrole");
             }else {
                 throw new SQLException("Department" + reimbursement.getAuthor()+" not found");
             }

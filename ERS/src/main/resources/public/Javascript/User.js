@@ -87,9 +87,11 @@ async function register(data,form) {
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
-            }else {
-                return response.text(); // Parse JSON response
             }
+            else {
+                    return response.json();
+                }
+
         })
         .then(data => {
             console.log("Server response:", data);
@@ -123,15 +125,22 @@ async function login(data,form) {
         .then(response => {
 
             if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+                if(response.status === 500)
+                {
+                    alert("username not found");
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                else if(response.status === 401)
+                {
+                    alert("incorrect password");
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                else {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
             }
-            else if(response.ok){
+            else{
                 window.location.href = "reimbursement.html";
-
-            }
-            else
-            {
-                alert("Username or Password Incorrect");
             }// Parse JSON response
         })
         .then(data => {
