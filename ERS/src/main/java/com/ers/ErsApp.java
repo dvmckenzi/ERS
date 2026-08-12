@@ -37,6 +37,10 @@ public class ErsApp { ;
             config.routes.post("/ers/users", uc::createUser);
             //On post request to endpoint /ers/reimbursements Call createReimbursement method from ReimbursementController
             config.routes.post("/ers/reimbursements", reimbursementC::createReimbursement);
+            //On put request to endpoint /ers/reimbursements Call editReimbursement method from ReimbursementController
+            config.routes.put("/ers/reimbursements/{id}", reimbursementC::editReimbursement);
+            //On put request to endpoint /ers/reimbursements/status/{id}/{status} Call approveDenyReimbursement method from ReimbursementController
+            config.routes.put("/ers/reimbursements/status/{id}/{status}", reimbursementC::approveDenyReimbursement);
             //On thrown exception, return the exception message as html
             config.routes.exception(Exception.class, (e, ctx) -> {ctx.html(e.getMessage());});
         });

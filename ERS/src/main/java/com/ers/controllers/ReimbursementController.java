@@ -25,28 +25,33 @@ public class ReimbursementController {
     }
     public void editReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
+
         String user = ctx.sessionAttribute("currentUser");
         reimbursement.setAuthor(user);
+
+        int id= Integer.parseInt(ctx.pathParam("id"));
+        reimbursement.setID(id);
+
         service.edit(reimbursement);
         ctx.status(200);
     }
-    public void approveReimbursement(Context ctx) {
+    public void approveDenyReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
-        //test manager
-        User user = new User();
-        user.setRole(UserRole.MANAGER);
-        user.setID(1);
 
-        service.approve(reimbursement,user);
-        ctx.status(200);
-    }
-    public void denyReimbursement(Context ctx) {
-        Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
-        //test manager
-        User user = new User();
-        user.setRole(UserRole.MANAGER);
-        user.setID(1);
-        service.deny(reimbursement,user);
+//        String user = ctx.sessionAttribute("currentUser");
+        //hardcoded for testing purposes, need to be changed to get the logged-in user id
+        String user = "JohnDoe1";
+        System.out.println(user);
+
+        reimbursement.setResolver(user);
+        System.out.println("Resolver: " + reimbursement.getResolver());
+
+        int id= Integer.parseInt(ctx.pathParam("id"));
+        reimbursement.setID(id);
+
+        String status = ctx.pathParam("status");
+
+        service.approveDenyReimbursement(reimbursement, status);
         ctx.status(200);
     }
     public void viewMyReimbursements(Context ctx) {

@@ -8,8 +8,6 @@ public class Reimbursement {
     private ReimbursementType type;
     private String author;
     private String resolver;
-    //private User author; Changed to relieve dependency
-    //private User resolver; Changed to relieve dependency
 
 
     public Reimbursement(){}
