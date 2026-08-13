@@ -18,7 +18,7 @@ public class ReimbursementController {
 
     public void createReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
-        String user = ctx.sessionAttribute("currentUser");
+        String user = ctx.sessionAttribute("username");
         reimbursement.setAuthor(user);
         service.create(reimbursement);
         ctx.status(201);
