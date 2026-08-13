@@ -21,10 +21,11 @@ public class UserController {
     public void login(Context ctx) throws Exception {
 
         User user = ctx.bodyAsClass(User.class);
-        if (usrservice.login(user.getUsername(), user.getPassword())) {
+        if (usrservice.login(user.getUsername(), user.getPassword(),user)) {
             ctx.sessionAttribute("username", user.getUsername());
+            ctx.sessionAttribute("role", user.getRole().toString());
             ctx.status(200);
-            logger.info("User: " + user.getUsername() + "Logged in successfully");
+            logger.info("User: " + user.getUsername() + " Role: " + user.getRole().toString() + " Logged in successfully");
         } else {
             logger.info("Failed login for user: " + user.getUsername());
             ctx.status(401);

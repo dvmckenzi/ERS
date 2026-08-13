@@ -57,9 +57,9 @@ public class UserServiceImp {
 
     }
 
-    public boolean login(String username, String password) throws Exception {
+    public boolean login(String username, String password,User user) throws Exception {
         //Access database to find username and obtain password along with salt
-        String pwdHolder = userDAO.getHashedPwd(username);
+        String pwdHolder = userDAO.getHashedPwd(username,user);
 
         //DAO returns "User not found" if username is not found in database. Throw exception to controller to handle error.
         if (pwdHolder.equals("User not found")) {

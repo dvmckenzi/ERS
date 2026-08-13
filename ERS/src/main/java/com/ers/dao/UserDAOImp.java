@@ -2,6 +2,7 @@ package com.ers.dao;
 
 import com.ers.controllers.UserController;
 import com.ers.model.User;
+import com.ers.model.UserRole;
 import com.ers.utils.postgresConn;
 import io.javalin.http.NotFoundResponse;
 import org.slf4j.Logger;
@@ -62,17 +63,18 @@ public class UserDAOImp {
            throw new RuntimeException(e);
        }
     }
-    public String getHashedPwd(String username) {
+    public String getHashedPwd(String username, User user) {
         // Implement login logic here
         //Attempt connection to database and execute query to insert New User into database.(post constraint checks)
         try( Connection con = postgresConn.getInstance().getConnection())
         {
-            String sql = "SELECT pwd FROM users where username = ?";
+            String sql = "SELECT pwd,userrole FROM users where username = ?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, username);
             ResultSet rs = ps.executeQuery();
 
             if(rs.next()){
+                user.setRole(UserRole.valueOf(rs.getString("userrole").toUpperCase()));
                 return rs.getString("pwd");
             }else {
                 throw new NotFoundResponse("User not found");

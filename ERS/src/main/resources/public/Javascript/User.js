@@ -140,7 +140,7 @@ async function login(data,form) {
                 }
             }
             else{
-                window.location.href = "reimbursement.html";
+                window.location.href = "dashboard.html";
             }// Parse JSON response
         })
         .then(data => {

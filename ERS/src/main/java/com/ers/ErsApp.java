@@ -1,7 +1,8 @@
 package com.ers;
 
 import java.sql.SQLException;
-
+import java.util.HashMap;
+import java.util.Map;
 
 import com.ers.controllers.ReimbursementController;
 import com.ers.controllers.UserController;
@@ -11,6 +12,8 @@ import io.javalin.http.UnauthorizedResponse;
 import io.javalin.http.staticfiles.Location;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+
 
 
 public class ErsApp {
@@ -23,24 +26,26 @@ public class ErsApp {
         UserController uc = new UserController();
         //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
-//            config.routes.before("/ers/*",ctx -> {
-//                if(!ctx.path().startsWith("/ers/*")) {
-//                    return;
-//                }
-//                if (ctx.sessionAttribute("currentUser") == null)
-//                {
-//                    //throw new UnauthorizedResponse("Missing Credentials");
-//                    ctx.sessionAttribute("loginRedirect", ctx.path());
-//                    ctx.redirect("/index.html");
-//                }
-//
-//            });
+            config.routes.before("/ers/*",ctx -> {
+                if(ctx.path().startsWith("/ers/*")) {
+                    return;
+                }
+                if (ctx.sessionAttribute("username") == null)
+                {
+                    //throw new UnauthorizedResponse("Missing Credentials");
+                    ctx.status(401).result("Missing username and/or password");
+                    ctx.sessionAttribute("loginRedirect", ctx.path());
+                    ctx.redirect("/login.html");
+                }
+
+            });
             config.staticFiles.add("/public", Location.CLASSPATH);
             //On post request to endpoint /ers/login Call login method from Usercontroller
             config.routes.post("/login", ctx->{
                 logger.info("Logging in");
                 uc.login(ctx);
             });
+            config.routes.get("/", ctx -> ctx.redirect("/index.html"));
             //On post request to endpoint /ers/users Call createUser method from Usercontroller
             config.routes.post("/ers/users", ctx->{
                 logger.info("creating new user");
@@ -64,17 +69,29 @@ public class ErsApp {
                 ctx.status(401);
                 ctx.json("\""+ e.getMessage()+"\"");
             });
+            config.routes.get("/currentuser", ctx -> {
+               String username = ctx.sessionAttribute("username");
+                String role = ctx.sessionAttribute("role");
+                logger.info(username+ "Current user test");
+                Map<String,String> user = new HashMap<>();
+                user.put("username",username);
+                user.put("role",role);
 
-
+                ctx.json(user);
+            });
             config.routes.after("/logout",ctx->{
-                logger.info("User logged out");
+                logger.info("User " + ctx.sessionAttribute("username") + " logged out");
+                ctx.redirect("/login.html");
                 ctx.req().getSession().invalidate();
+                ctx.result("You have been logged out");
+
             });
         });
-
 
         //Start javalin server on port 8080
         app.start(8080);
 
     }
+
 }
+
