@@ -3,7 +3,6 @@ package com.ers.service;
 import com.ers.dao.ReimbursementDAOImp;
 import com.ers.model.Reimbursement;
 import com.ers.model.ReimbursementStatus;
-import com.ers.model.User;
 
 import java.util.List;
 
@@ -28,27 +27,19 @@ public class ReimbursementServiceImp {
         }
         dao.edit(reimbursement);
     }
-    public void approve(Reimbursement reimbursement, User user) {
-        //If role is manager then approve reimbursement and change status to approved
-        if(!user.getRole().equals("MANAGER")){
-            throw new IllegalArgumentException("Only MANAGER roles can approve this service");
-        }
+    public void approveDenyReimbursement(Reimbursement reimbursement, String status) {
         if(reimbursement.getStatus() != ReimbursementStatus.PENDING) {
             throw new IllegalArgumentException("Status must be PENDING");
         }
-        reimbursement.setStatus(ReimbursementStatus.APPROVED);
-        dao.approve(reimbursement);
-    }
-    public void deny(Reimbursement reimbursement, User user) {
-        //If role is manager then deny reimbursement and change status to denied
-        if(!user.getRole().equals("MANAGER")){
-            throw new IllegalArgumentException("Only MANAGER roles can deny this service");
+        if (!status.equals(ReimbursementStatus.APPROVED.name()) &&
+                !status.equals(ReimbursementStatus.DENIED.name())) {
+            throw new IllegalArgumentException(
+                    "Status must be APPROVED or DENIED"
+            );
         }
-        if(reimbursement.getStatus() != ReimbursementStatus.PENDING) {
-            throw new IllegalArgumentException("Status must be PENDING");
-        }
-        reimbursement.setStatus(ReimbursementStatus.DENIED);
-        dao.deny(reimbursement);
+
+        reimbursement.setStatus(ReimbursementStatus.valueOf(status));
+        dao.approveDeny(reimbursement);
     }
     public List<Reimbursement> view(int authorID) {
         return dao.view(authorID);

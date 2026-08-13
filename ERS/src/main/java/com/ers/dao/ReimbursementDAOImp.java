@@ -12,76 +12,74 @@ import java.util.List;
 public class ReimbursementDAOImp {
     public void create(Reimbursement reimbursement) {
 
+        int userID =0;
+
+        String sql = "SELECT id FROM users where username = ?";
+        String sql2 = "INSERT INTO reimbursement (rmb_description, amount, rmb_type, author_id,resolver_id) VALUES (?,?,?,?,?)";
+
         try (Connection con = postgresConn.getInstance().getConnection())
         {
+            try (PreparedStatement ps = con.prepareStatement(sql); PreparedStatement ps2 = con.prepareStatement(sql2);){
+                ps.setString(1, reimbursement.getAuthor());
 
-            int userID =0;
-            String role="";
+                try (ResultSet rs = ps.executeQuery();){
+                    if(rs.next()){
+                        userID = rs.getInt("id");
+                    }else {
+                        throw new SQLException("Department" + reimbursement.getAuthor()+" not found");
+                    }
+                }catch (SQLException e){
+                    throw new RuntimeException(e);
+                }
 
-            String sql = "SELECT id,userrole FROM users where username = ?";
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, reimbursement.getAuthor());
-            ResultSet rs = ps.executeQuery();
-
-            if(rs.next()){
-                userID = rs.getInt("id");
-            }else {
-                throw new SQLException("Department" + reimbursement.getAuthor()+" not found");
+                ps2.setString(1, reimbursement.getDescription());
+                ps2.setDouble(2, reimbursement.getAmount());
+                ps2.setString(3, reimbursement.getType().name());
+                ps2.setInt(4, userID);
+                ps2.setNull(5, Types.INTEGER);
+                ps2.executeUpdate();
             }
 
-            sql = "INSERT INTO reimbursement (rmb_description, amount, rmb_type, rmb_status,author_id,resolver_id) VALUES (?, ?, ?, ?,?,?)";
-            ps = con.prepareStatement(sql);
-            ps.setString(1, reimbursement.getDescription());
-            ps.setDouble(2, reimbursement.getAmount());
-            ps.setString(3, reimbursement.getType().name());
-            ps.setString(4, "PENDING");
-            ps.setInt(5, userID);
-            ps.setNull(6, Types.INTEGER);
-            ps.executeUpdate();
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
     public void edit(Reimbursement reimbursement) {
+        String sql = "UPDATE reimbursement SET rmb_description = ?, amount = ?, rmb_type = ? WHERE id = ?";
 
-        String sql = "UPDATE reimbursement SET description = ?, amount = ?, type = ? WHERE id = ?";
-        try (Connection con = postgresConn.getInstance().getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);) {
+        try (Connection con = postgresConn.getInstance().getConnection();PreparedStatement ps = con.prepareStatement(sql);) {
 
             ps.setString(1, reimbursement.getDescription());
             ps.setDouble(2, reimbursement.getAmount());
             ps.setString(3, reimbursement.getType().name());
-            ps.setString(4, reimbursement.getAuthor());
+            ps.setInt(4, reimbursement.getID());
             ps.executeUpdate();
-
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
-    public void approve(Reimbursement reimbursement) {
-        String sql = "UPDATE reimbursement SET status = ?, resolver = ? WHERE id = ?";
-        try (Connection con = postgresConn.getInstance().getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);) {
+    public void approveDeny(Reimbursement reimbursement) {
+        int userID = 0;
+        String sql = "SELECT id FROM users where username = ?";
+        String sql2 = "UPDATE reimbursement SET rmb_status = ?, resolver_id = ? WHERE id = ?";
+        try (Connection con = postgresConn.getInstance().getConnection();PreparedStatement ps = con.prepareStatement(sql);
+             PreparedStatement ps2 = con.prepareStatement(sql2)) {
+            ps.setString(1, reimbursement.getResolver());
+            try (ResultSet rs = ps.executeQuery();){
+                if(rs.next()){
+                    userID = rs.getInt("id");
+                }else {
+                    throw new SQLException("Department" + reimbursement.getResolver()+" not found");
+                }
+            }catch (SQLException e){
+                throw new RuntimeException(e);
+            }
 
-            ps.setString(1, reimbursement.getStatus().name());
-            ps.setString(2, reimbursement.getResolver());
-            ps.setInt(3, reimbursement.getID());
-            ps.executeUpdate();
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-    public void deny(Reimbursement reimbursement) {
-        String sql = "UPDATE reimbursement SET status = ?, resolver = ? WHERE id = ?";
-        try (Connection con = postgresConn.getInstance().getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);) {
-
-            ps.setString(1, reimbursement.getStatus().name());
-            ps.setString(2, reimbursement.getResolver());
-            ps.setInt(3, reimbursement.getID());
-            ps.executeUpdate();
+            ps2.setString(1, reimbursement.getStatus().name());
+            ps2.setInt(2, userID);
+            ps2.setInt(3, reimbursement.getID());
+            ps2.executeUpdate();
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
