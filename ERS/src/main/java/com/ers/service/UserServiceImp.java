@@ -1,8 +1,11 @@
 package com.ers.service;
 
+import com.ers.controllers.UserController;
 import com.ers.dao.UserDAOImp;
 import com.ers.model.User;
 import com.ers.utils.PasswordUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
@@ -12,6 +15,7 @@ import java.util.Arrays;
 public class UserServiceImp {
 
     public static UserDAOImp userDAO = new UserDAOImp();
+    private static final Logger logger = LoggerFactory.getLogger(UserServiceImp.class);
 
     //Checks for valid data entry. Throws custom exception on invalid data according to constraints
 
@@ -19,14 +23,20 @@ public class UserServiceImp {
 
         //Error constraint checks
         if (user == null) {
+            logger.info("user is null");
             throw new IllegalArgumentException("User is empty");
+
         } else if (user.getFirstName().trim().isEmpty() || user.getLastName().trim().isEmpty()) {
+            logger.info("user first name or last name field is empty");
             throw new IllegalArgumentException("First name or last name is empty");
         } else if (user.getUsername().trim().isEmpty()) {
+            logger.info("username field is empty");
             throw new IllegalArgumentException("Username is empty");
         } else if (user.getPassword().trim().isBlank()) {
+            logger.info("password field is empty");
             throw new IllegalArgumentException("Password is empty");
         } else if (user.getDepartment().trim().isEmpty()) {
+            logger.info("department field is empty");
             throw new IllegalArgumentException("Department is empty");
         } else {
             StringBuilder sb = new StringBuilder();
@@ -41,17 +51,19 @@ public class UserServiceImp {
             }
 
             user.setPassword(sb.toString());
+            logger.info("user inputs has been validated");
             userDAO.createUser(user);
         }
 
     }
 
-    public boolean login(String username, String password) throws Exception {
+    public boolean login(String username, String password,User user) throws Exception {
         //Access database to find username and obtain password along with salt
-        String pwdHolder = userDAO.getHashedPwd(username);
+        String pwdHolder = userDAO.getHashedPwd(username,user);
 
         //DAO returns "User not found" if username is not found in database. Throw exception to controller to handle error.
         if (pwdHolder.equals("User not found")) {
+            logger.info("user not found");
             throw new IllegalArgumentException("User not found");
         }
         else

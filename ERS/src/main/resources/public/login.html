@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="CSS/style.css">
+    <script src="Javascript/currentuser.js"></script>
+    <script src="Javascript/nav.js"></script>
+    <title>ERS App</title>
+
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation"></nav>
+<div id="login-container">
+    <h2 id="form-font">Have an account?</h2>
+    <form id="login-form" method="post" action="/login">
+
+        <label for="username">User name:</label><br>
+        <input required type="text" id="username" name="username"><br>
+
+        <label for="pwd1">Password:</label><br>
+        <input required type="password" id="pwd1" name="pwd1"><br><br>
+        <div id ="btn">
+            <button type="submit" id="signIn-button">Sign In</button>
+        </div>
+        <div id ="register-link"><a href="register.html">Don't have an account? Register here.</a></div>
+    </form>
+    <script src="Javascript/User.js"></script>
+</div>
+</body>
+</html>

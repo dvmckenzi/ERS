@@ -23,6 +23,7 @@ async function submitReimbursement(data, reimbursement_data){
         credentials: "include",
         headers: {
             "Content-Type": "application/json" // Tell server we're sending JSON
+
         },
         body: JSON.stringify(data) // Convert JS object to JSON string
     })
