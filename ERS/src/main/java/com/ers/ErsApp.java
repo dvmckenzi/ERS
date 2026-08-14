@@ -4,21 +4,23 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
+import ch.qos.logback.classic.Logger;
 import com.ers.controllers.ReimbursementController;
 import com.ers.controllers.UserController;
 import io.javalin.Javalin;
 import io.javalin.http.NotFoundResponse;
 import io.javalin.http.UnauthorizedResponse;
 import io.javalin.http.staticfiles.Location;
-import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+
 
 
 
 
 public class ErsApp {
 
-    private static final Logger logger = LoggerFactory.getLogger(ErsApp.class);
+    private static final Logger logger = (Logger) LoggerFactory.getLogger(ErsApp.class);
 
     public static void main(String[] args) throws SQLException {
 
@@ -64,7 +66,7 @@ public class ErsApp {
             //On thrown exception, return the exception message as html
             config.routes.exception(Exception.class, (e, ctx) -> {
                 System.err.println("Internal Server Error: " + e.getMessage());
-                e.printStackTrace();
+                logger.info(e.getMessage());
                 ctx.status(500);
 
                 ctx.json("\"" + e.getMessage() + "\"");

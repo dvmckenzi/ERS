@@ -24,7 +24,7 @@ public class ReimbursementDAOImp {
                     if(rs.next()){
                         userID = rs.getInt("id");
                     }else {
-                        throw new SQLException("Department" + reimbursement.getAuthor()+" not found");
+                        throw new SQLException("User " + reimbursement.getAuthor()+" not found");
                     }
                 }catch (SQLException e){
                     throw new RuntimeException(e);

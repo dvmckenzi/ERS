@@ -134,6 +134,10 @@ async function login(data,form) {
                 {
                     alert("incorrect password");
                     throw new Error(`HTTP error! Status: ${response.status}`);
+                }else if(response.status === 404)
+                {
+                    alert("incorrect password");
+                    throw new Error(`HTTP error! Status: ${response.status}`);
                 }
                 else {
                     throw new Error(`HTTP error! Status: ${response.status}`);

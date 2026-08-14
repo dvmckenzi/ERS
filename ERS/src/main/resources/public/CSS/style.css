@@ -29,6 +29,10 @@ body{
     height: fit-content;
     border: 3px solid;
 }
+.dashboard-container{
+
+    width: 70%;
+}
 #register-form, #login-form, #reimbursement-form{
     align-items: center;
     width:85%;

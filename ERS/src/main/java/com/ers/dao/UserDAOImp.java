@@ -13,7 +13,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class UserDAOImp {
+public class UserDAOImp{
     private static final Logger logger = LoggerFactory.getLogger(UserDAOImp.class);
 
     public void createUser(User user) {
