@@ -41,8 +41,8 @@ public class ReimbursementServiceImp {
         reimbursement.setStatus(ReimbursementStatus.valueOf(status));
         dao.approveDeny(reimbursement);
     }
-    public List<Reimbursement> view(int authorID) {
-        return dao.view(authorID);
+    public List<Reimbursement> view(String username) {
+        return dao.view(username);
     }
     public List<Reimbursement> viewAll() {
         return dao.viewAll();

@@ -1,0 +1,93 @@
+body{
+    justify-content: flex-start;
+    padding-top: 84px;
+    padding-bottom: 30px;
+}
+
+#submit-reimbursement,
+#reimbursement-my,
+#reimbursements-todo {
+    width: 90%;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid;
+    background-color: #eeeeee;
+    border-radius: 5px;
+}
+
+#submit-reimbursement h2,
+#reimbursement-my h2,
+#reimbursements-todo h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#my-reimbursements,
+#todo-reimbursements {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reimbursement-card {
+    width: 100%;
+    padding: 15px;
+    background-color: white;
+    border: 2px solid;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.reimbursement-card:hover {
+    background-color: #dddddd;
+}
+
+.reimbursement-card h5 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.reimbursement-card p {
+    margin: 4px 0;
+}
+.submit-button {
+    display: inline-block;
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #55cc55;
+    color: black;
+    border: 1px solid;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+}
+.collapse-button{
+    font-size: 1em;
+}
+.submit-button:hover {
+    background-color: #229a22;
+}
+.hidden,
+.reimbursement-content.collapsed  {
+    display: none;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.modal-content {
+    background-color: white;
+    width: 500px;
+    max-width: 90%;
+    margin: 10% auto;
+    padding: 20px;
+    position: relative;
+    border-radius: 8px;
+}

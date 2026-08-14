@@ -13,9 +13,9 @@ public class postgresConn {
 
     // Private constructor prevents instantiation from outside
     private postgresConn() {
-        this.url = System.getenv("ERD_DB_URL");
-        this.username = System.getenv("ERD_DB_USER");
-        this.password = System.getenv("ERD_DB_PASS");
+        this.url = System.getenv("ERS_DB_URL");
+        this.username = System.getenv("ERS_DB_USER");
+        this.password = System.getenv("ERS_DB_PASS");
         // Fail-fast validation: Verify environment setup
         if (this.url == null || this.username == null || this.password == null) {
             throw new IllegalStateException(

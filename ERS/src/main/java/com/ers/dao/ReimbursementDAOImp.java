@@ -1,8 +1,6 @@
 package com.ers.dao;
 
-import com.ers.model.Reimbursement;
-import com.ers.model.ReimbursementStatus;
-import com.ers.model.ReimbursementType;
+import com.ers.model.*;
 import com.ers.utils.postgresConn;
 
 import java.sql.*;
@@ -85,25 +83,26 @@ public class ReimbursementDAOImp {
             throw new RuntimeException(e);
         }
     }
-    public List<Reimbursement> view(int authorID) {
+    public List<Reimbursement> view(String username) {
         List<Reimbursement> reimbursements = new ArrayList<>();
-        String sql = "SELECT *,\n" +
-                "       (SELECT username FROM users WHERE users.id = reimbursement.author),\n" +
-                "       (SELECT username FROM users WHERE users.id = reimbursement.resolver)\n" +
-                "FROM reimbursement\n" +
-                "WHERE author = ?";
+        String sql = "SELECT * FROM reimbursement_details WHERE author = ?";
         try (Connection con = postgresConn.getInstance().getConnection();
              PreparedStatement ps = con.prepareStatement(sql);) {
-            ps.setInt(1, authorID);
+
+            ps.setString(1, username);
 
             try(ResultSet rs = ps.executeQuery();){
                 while(rs.next()) {
                     Reimbursement reimbursement = new Reimbursement();
+
+                    reimbursement.setAuthor(rs.getString("author"));
+                    reimbursement.setResolver(rs.getString("resolver"));
+
                     reimbursement.setID(rs.getInt("id"));
-                    reimbursement.setDescription(rs.getString("description"));
+                    reimbursement.setDescription(rs.getString("rmb_description"));
                     reimbursement.setAmount(rs.getDouble("amount"));
-                    reimbursement.setType(ReimbursementType.valueOf(rs.getString("type")));
-                    reimbursement.setStatus(ReimbursementStatus.valueOf(rs.getString("status")));
+                    reimbursement.setType(ReimbursementType.valueOf(rs.getString("rmb_type")));
+                    reimbursement.setStatus(ReimbursementStatus.valueOf(rs.getString("rmb_status")));
                     reimbursements.add(reimbursement);
                 }
             } catch (Exception e) {
@@ -117,19 +116,22 @@ public class ReimbursementDAOImp {
     }
     public List<Reimbursement> viewAll() {
         List<Reimbursement> reimbursements = new ArrayList<>();
-        String sql = "SELECT *,\n" +
-                "       (SELECT username FROM users WHERE users.id = reimbursement.author),\n" +
-                "       (SELECT username FROM users WHERE users.id = reimbursement.resolver)\n" +
-                "FROM reimbursement\n";
+        String sql = "SELECT * FROM reimbursement_details";
         try (Connection con = postgresConn.getInstance().getConnection();
              PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery();) {
+
             while(rs.next()) {
                 Reimbursement reimbursement = new Reimbursement();
+
+                reimbursement.setAuthor(rs.getString("author"));
+                reimbursement.setResolver(rs.getString("resolver"));
+
                 reimbursement.setID(rs.getInt("id"));
-                reimbursement.setDescription(rs.getString("description"));
+                reimbursement.setDescription(rs.getString("rmb_description"));
                 reimbursement.setAmount(rs.getDouble("amount"));
-                reimbursement.setType(ReimbursementType.valueOf(rs.getString("type")));
-                reimbursement.setStatus(ReimbursementStatus.valueOf(rs.getString("status")));
+                reimbursement.setType(ReimbursementType.valueOf(rs.getString("rmb_type")));
+                reimbursement.setStatus(ReimbursementStatus.valueOf(rs.getString("rmb_status")));
+                reimbursement.setDepartment(rs.getString("author_department"));
                 reimbursements.add(reimbursement);
             }
         }catch (SQLException e){

@@ -27,7 +27,7 @@ public class ErsApp {
         //Assign javalin static file location
         Javalin app = Javalin.create(config -> {
             config.routes.before("/ers/*",ctx -> {
-                if(ctx.path().startsWith("/ers/*")) {
+                if (ctx.path().equals("/ers/users")) {
                     return;
                 }
                 if (ctx.sessionAttribute("username") == null)
@@ -57,6 +57,10 @@ public class ErsApp {
             config.routes.put("/ers/reimbursements/{id}", reimbursementC::editReimbursement);
             //On put request to endpoint /ers/reimbursements/status/{id}/{status} Call approveDenyReimbursement method from ReimbursementController
             config.routes.put("/ers/reimbursements/status/{id}/{status}", reimbursementC::approveDenyReimbursement);
+            //On get request to endpoint /ers/reimbursements Call viewAllReimbursements method from ReimbursementController
+            config.routes.get("/ers/reimbursements/all", reimbursementC::viewAllReimbursements);
+            //On get request to endpoint /ers/reimbursements Call viewMyReimbursements method from ReimbursementController
+            config.routes.get("/ers/reimbursements/my", reimbursementC::viewMyReimbursements);
             //On thrown exception, return the exception message as html
             config.routes.exception(Exception.class, (e, ctx) -> {
                 System.err.println("Internal Server Error: " + e.getMessage());
