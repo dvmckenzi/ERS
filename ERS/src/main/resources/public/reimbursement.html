@@ -8,27 +8,51 @@
         <script src="Javascript/nav.js"></script>
     </head>
     <body>
-        <div class="reimbursement-container">
-            <form id="reimbursement-form" method="post" action="/ers/reimbursements">
-                <h1>Reimbursement Request</h1>
+    <nav class="nav"></nav>
+    <p id="message"></p>
+    <div class="reimbursement-container">
+        <form id="reimbursement-form" method="post" action="/ers/reimbursements">
 
-                <label for="amount">Amount:</label><br>
-                    <input type="number" id ="amount" name="amount" step="0.01" required>
-                <label for="description">Description:</label><br>
-                    <textarea id="description" name="description" rows="4" cols="50" required></textarea>
+            <h1>Reimbursement Request</h1>
 
-                <label for="type">Type:</label>
-                    <select id ="type" name="type" required>
-                        <option value="TRAVEL">Travel</option>
-                        <option value="FOOD">Food</option>
-                        <option value="LODGING">Lodging</option>
-                        <option value="OTHER">Other</option>
-                    </select>
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                >
+            </div>
 
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Describe your reimbursement..."
+                        required
+                ></textarea>
+            </div>
 
-                <button type="submit">Submit Request</button>
-            </form>
-        </div>
+            <div class="form-group">
+                <label for="type">Type</label>
+                <select id="type" name="type" required>
+                    <option value="">Select a type</option>
+                    <option value="TRAVEL">Travel</option>
+                    <option value="FOOD">Food</option>
+                    <option value="LODGING">Lodging</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+
+            <button type="submit">Submit Request</button>
+
+        </form>
+    </div>
         <script src="Javascript/reimbursement_submit.js"></script>
     </body>
 </html>

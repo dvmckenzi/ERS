@@ -26,7 +26,7 @@ public class ReimbursementController {
     public void editReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
 
-        String user = ctx.sessionAttribute("currentUser");
+        String user = ctx.sessionAttribute("username");
         reimbursement.setAuthor(user);
 
         int id= Integer.parseInt(ctx.pathParam("id"));
@@ -55,11 +55,12 @@ public class ReimbursementController {
         ctx.status(200);
     }
     public void viewMyReimbursements(Context ctx) {
-        String user = ctx.sessionAttribute("currentUser");
+        String user = ctx.sessionAttribute("username");
+        System.out.println("user: " + user);
         //need to be changed to get the logged-in user id
-        User author = new User();
-        author.setID(1);
-        List<Reimbursement> reimbursements =service.view(author.getID());
+//        User author = new User();
+//        author.setID(1);
+        List<Reimbursement> reimbursements =service.view(user);
         ctx.json(reimbursements);
         ctx.status(200);
     }

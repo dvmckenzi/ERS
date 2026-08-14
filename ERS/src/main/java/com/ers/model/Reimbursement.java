@@ -8,6 +8,7 @@ public class Reimbursement {
     private ReimbursementType type;
     private String author;
     private String resolver;
+    private String department;
 
 
     public Reimbursement(){}
@@ -70,6 +71,14 @@ public class Reimbursement {
 
     public void setResolver(String resolver) {
         this.resolver = resolver;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 }
 

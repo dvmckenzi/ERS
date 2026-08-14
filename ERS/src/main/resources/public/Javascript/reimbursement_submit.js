@@ -27,25 +27,26 @@ async function submitReimbursement(data, reimbursement_data){
         },
         body: JSON.stringify(data) // Convert JS object to JSON string
     })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
-            }else if(response.ok) {
-                return response.text(); // Parse JSON response
-            }
-        })
-        .then(data => {
-            console.log("Server response:", data);
-        })
-        .catch(error => {
-            console.error("Request failed:", error);
-        });
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }else if(response.ok) {
+            return response.text(); // Parse JSON response
+        }
+    })
+    .then(data => {
+        console.log("Server response:", data);
 
-    // Optionally, reset the form
-    if(event)
-    {
-        event.target.submit();
-    }
-    reimbursement_data.reset();
+        reimbursement_data.reset(); // Reset the form after successful submission
 
+        const message = document.getElementById("message");
+        message.textContent = "Reimbursement submitted successfully!";
+
+        setTimeout(()=>{
+            window.location.href = "dashboard.html"; // Redirect after 2 seconds
+        }, 2000)
+    })
+    .catch(error => {
+        console.error("Request failed:", error);
+    });
 }
