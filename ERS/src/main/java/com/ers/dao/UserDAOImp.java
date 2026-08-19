@@ -3,11 +3,13 @@ package com.ers.dao;
 import com.ers.controllers.UserController;
 import com.ers.model.User;
 import com.ers.model.UserRole;
+import com.ers.utils.UserCreateException;
 import com.ers.utils.postgresConn;
 import io.javalin.http.NotFoundResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.net.ConnectException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,7 +18,8 @@ import java.sql.SQLException;
 public class UserDAOImp{
     private static final Logger logger = LoggerFactory.getLogger(UserDAOImp.class);
 
-    public void createUser(User user) {
+
+    public void createUser(User user) throws Exception {
 
         //Attempt connection to database and execute query to insert New User into database.(post constraint checks)
        try( Connection con = postgresConn.getInstance().getConnection())
@@ -32,8 +35,8 @@ public class UserDAOImp{
             if(rs.next()){
                 deptID = rs.getInt("id");
             }else {
-                logger.info("Department" + user.getDepartment()+" not found");
-                throw new NotFoundResponse("Department" + user.getDepartment()+" not found");
+                logger.info("Department " + user.getDepartment()+" not found");
+                throw new UserCreateException("Department " + user.getDepartment()+" not found");
             }
 
             //Checks if username already exists
@@ -43,7 +46,8 @@ public class UserDAOImp{
             rs = ps.executeQuery();
 
             if(rs.next()){
-                throw new SQLException("Username already exists");
+                logger.info("username " + user.getUsername() + " already exists");
+                throw new UserCreateException("{\"Message\":\"Username already exists\"}");
             }
 
             //Inserts data and makes a record for new user
@@ -56,11 +60,15 @@ public class UserDAOImp{
             ps.setInt(5, deptID);
             ps.setString(6, user.getRole().name());
             ps.executeUpdate();
-            logger.info("user has been created");
+            logger.info("user " + user.getUsername() + " has been created");
 
-        } catch (Exception e) {
-           logger.error(e.getMessage());
-           throw new RuntimeException(e);
+            con.close();
+            ps.close();
+
+
+
+        } catch (UserCreateException e) {
+           throw new UserCreateException(e.getMessage());
        }
     }
     public String getHashedPwd(String username, User user) {
@@ -68,20 +76,23 @@ public class UserDAOImp{
         //Attempt connection to database and execute query to insert New User into database.(post constraint checks)
         try( Connection con = postgresConn.getInstance().getConnection())
         {
-            String sql = "SELECT pwd,userrole FROM users where username = ?";
+            String sql = "SELECT pwd,userrole,id FROM users where username = ?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, username);
             ResultSet rs = ps.executeQuery();
 
             if(rs.next()){
                 user.setRole(UserRole.valueOf(rs.getString("userrole").toUpperCase()));
+                user.setID(rs.getInt("id"));
                 return rs.getString("pwd");
             }else {
-                throw new NotFoundResponse("User not found");
+                ps.close();
+                return null;
             }
 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
     }
 }

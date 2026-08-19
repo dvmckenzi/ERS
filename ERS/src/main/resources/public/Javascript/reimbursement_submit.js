@@ -29,8 +29,16 @@ async function submitReimbursement(data, reimbursement_data){
     })
     .then(response => {
         if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }else if(response.ok) {
+            if(response.status === 400){
+                alert("Amount must be positive");
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            else {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+        }
+        else if(response.ok) {
+            alert("Submitted successfully");
             return response.text(); // Parse JSON response
         }
     })

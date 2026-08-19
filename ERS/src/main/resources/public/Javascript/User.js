@@ -6,7 +6,8 @@
 
 let loginForm = document.getElementById('login-form');
 let registerForm = document.getElementById('register-form');
-
+let nameValue;
+let passwordValue;
 /** Attach login submit event listener
  *
  *
@@ -18,15 +19,11 @@ if(loginForm) {
         event.preventDefault();
 
         // Get form data safely
-        let nameValue = document.getElementById('username').value;
-        let passwordValue = document.getElementById('pwd1').value;
+        nameValue = document.getElementById('username').value;
+        passwordValue = document.getElementById('pwd1').value;
+        //let encoded = btoa(nameValue+":"+passwordValue);
 
-        // Create javascript object
-        let data = {
-            username: nameValue,
-            password: passwordValue
-        }
-        login(data, loginForm);
+        login(loginForm);
     });
 }
 /** Attach register submit event listener
@@ -47,7 +44,8 @@ if(registerForm) {
         let roleValue = document.getElementById('role').value;
         let passwordValue = document.getElementById('pwd').value;
         let passwordConfirmValue = document.getElementById('pwd-confirm').value;
-
+        passwordValue = btoa(nameValue+":"+passwordValue);
+        passwordConfirmValue = btoa(nameValue+":"+passwordConfirmValue);
 
         // Create javascript object
         let data = {
@@ -62,6 +60,7 @@ if(registerForm) {
             alert("Passwords do not match!");
         } else {
             let test = JSON.stringify(data, null, 1);
+
             register(data, registerForm);
         }
 
@@ -76,7 +75,8 @@ if(registerForm) {
  * @returns {Promise<void>}
  */
 async function register(data,form) {
-    await fetch("http://localhost:8080/ers/users", {
+
+    let formInfo = await fetch("http://localhost:8080/ers/users", {
         method: "POST",
         credentials: "include",
         headers: {
@@ -86,7 +86,7 @@ async function register(data,form) {
     })
         .then(response => {
             if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+                throw new Error(`HTTP error! Status: ${response.status} `);
             }
             else {
                     return response.json();
@@ -94,9 +94,11 @@ async function register(data,form) {
 
         })
         .then(data => {
+            alert(data);
             console.log("Server response:", data);
         })
         .catch(error => {
+            alert("registration unsuccessful"+ error);
             console.error("Request failed:", error);
         });
 
@@ -113,14 +115,16 @@ async function register(data,form) {
  *
  *
  */
-async function login(data,form) {
+async function login(form) {
+    data2 ={username: nameValue};
     await fetch("http://localhost:8080/login", {
         method: "POST",
         credentials: "include",
         headers: {
+            "Authorization":`${btoa(nameValue+":"+passwordValue)}`,
             "Content-Type": "application/json" // Tell server we're sending JSON
         },
-        body: JSON.stringify(data) // Convert JS object to JSON string
+        body: JSON.stringify(data2) // Convert JS object to JSON string
     })
         .then(response => {
 

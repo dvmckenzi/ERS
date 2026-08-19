@@ -18,8 +18,11 @@ public class ReimbursementController {
 
     public void createReimbursement(Context ctx) {
         Reimbursement reimbursement = ctx.bodyAsClass(Reimbursement.class);
-        String user = ctx.sessionAttribute("currentUser");
+
+        //Gets user session attribute
+        String user = ctx.sessionAttribute("username");
         reimbursement.setAuthor(user);
+
         service.create(reimbursement);
         ctx.status(201);
     }
@@ -52,7 +55,6 @@ public class ReimbursementController {
     }
     public void viewMyReimbursements(Context ctx) {
         String user = ctx.sessionAttribute("username");
-
         List<Reimbursement> reimbursements =service.view(user);
         ctx.json(reimbursements);
         ctx.status(200);

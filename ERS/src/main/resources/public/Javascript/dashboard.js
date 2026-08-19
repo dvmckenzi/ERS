@@ -1,15 +1,18 @@
 let myReimbursements = [];
 let allReimbursements = [];
-let user = null
+let user = null;
+let userID;
 
 async function loadDashboard() {
     user = await getUser();
-    console.log(user.username);
-    console.log(user.role);
+    userID = await user.userID;
+
 
     const managerOnly = document.getElementById("reimbursements-todo");
 
-    myReimbursements = await getReimbursement("/ers/reimbursements/my", user);
+    let response = await getReimbursement(`/ers/users/${userID}/reimbursements`);
+    myReimbursements = await response.json();
+
     const myStatusFilter = document.getElementById("my-status-filter");
     myStatusFilter.addEventListener("change", applyFilters);
 
@@ -18,7 +21,8 @@ async function loadDashboard() {
     if (user.role === "MANAGER"){
         managerOnly.classList.remove('hidden');
 
-        allReimbursements = await getReimbursement("/ers/reimbursements/all");
+        let response = await getReimbursement("/ers/reimbursements");
+        allReimbursements = await response.json();
         console.log(allReimbursements);
 
         displayReimbursements(allReimbursements, document.getElementById("todo-reimbursements"),user);
@@ -35,13 +39,13 @@ async function loadDashboard() {
 function displayReimbursements(reimbursements, container, user) {
     container.innerHTML = "";
 
-    reimbursements.forEach(reimbursement => {
+   reimbursements.forEach(reimbursement => {
         const card = document.createElement("div");
 
         card.className = "reimbursement-card";
         card.innerHTML = `
             <div class="card-body">
-                <p>Author: ${reimbursement.author}</p>
+                
                 <p>Amount: $${reimbursement.amount}</p>
                 <p>Type: ${reimbursement.type}</p>
                 <p>Status: ${reimbursement.status}</p>
@@ -55,14 +59,14 @@ function displayReimbursements(reimbursements, container, user) {
 }
 
 async function getReimbursement(url) {
-    const response = await fetch(url, {
+   return await fetch(url, {
         method: "GET",
         credentials: "include"
     });
     if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
         }
-    return await response.json();
+    return await response.text();
 }
 
 function showReimbursementPopup(reimbursement,user) {
@@ -144,7 +148,7 @@ function sectionCollapsibles(){
 async function updateReimbursementStatus(id, status){
     try{
         const response = await fetch(
-            `/ers/reimbursements/status/${id}/${status}`,
+            `/ers/reimbursements/${id}/${status}`,
             {
                 method: "PUT",
                 credentials: "include",

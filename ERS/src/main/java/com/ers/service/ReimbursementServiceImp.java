@@ -3,6 +3,9 @@ package com.ers.service;
 import com.ers.dao.ReimbursementDAOImp;
 import com.ers.model.Reimbursement;
 import com.ers.model.ReimbursementStatus;
+import com.ers.utils.CreateReimbursementException;
+import com.ers.utils.UserCreateException;
+import com.ers.utils.UserLoginException;
 
 import java.util.List;
 
@@ -10,13 +13,20 @@ public class ReimbursementServiceImp {
     private final ReimbursementDAOImp dao;
 
     public ReimbursementServiceImp(){
-        dao = new ReimbursementDAOImp();
+        this(new ReimbursementDAOImp());
+    }
+
+    public ReimbursementServiceImp(ReimbursementDAOImp dao) {
+        this.dao = dao;
     }
 
     public void create(Reimbursement reimbursement) {
 
+        if(reimbursement.getAuthor() == null){
+            throw new UserLoginException("No username session attribute set");
+        }
         if (reimbursement.getAmount() <= 0) {
-            throw new IllegalArgumentException("Amount must be a positive value");
+            throw new CreateReimbursementException("Amount must be a positive value");
         }
         dao.create(reimbursement);
     }
@@ -42,9 +52,14 @@ public class ReimbursementServiceImp {
         dao.approveDeny(reimbursement);
     }
     public List<Reimbursement> view(String username) {
+        if(username == null){
+            throw new UserLoginException("No username session attribute set");
+        }
+
         return dao.view(username);
     }
     public List<Reimbursement> viewAll() {
+
         return dao.viewAll();
     }
 }
